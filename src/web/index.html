@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<!-- CI ID: AGRI-SRC-006 | Version: 0.1 -->
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>AgriSense Lite - Login</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body class="login-page">
+  <main class="card login-card">
+    <h1 class="brand">AgriSense <span>Lite</span></h1>
+    <p class="tagline">Satellite-based plot health for smallholder farms</p>
+
+    <form id="login-form" autocomplete="on">
+      <label for="username">Username</label>
+      <input id="username" name="username" type="text" required autofocus>
+
+      <label for="password">Password</label>
+      <input id="password" name="password" type="password" required>
+
+      <button type="submit" class="btn-primary">Log in</button>
+      <p id="login-message" class="error" role="alert"></p>
+    </form>
+  </main>
+  <footer class="footer">AgriSense Lite <span id="app-version"></span> &middot; AASTU SCM Project, Group 5</footer>
+  <script src="js/login.js"></script>
+</body>
+</html>

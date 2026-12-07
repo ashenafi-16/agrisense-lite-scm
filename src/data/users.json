@@ -1,0 +1,23 @@
+{
+  "_meta": {
+    "ci_id": "AGRI-DAT-001",
+    "version": "0.1",
+    "description": "Demo user accounts. Passwords are salted SHA-256 hashes (see README for the demo passwords)."
+  },
+  "users": [
+    {
+      "username": "farmer1",
+      "full_name": "Demo Farmer",
+      "role": "farmer",
+      "salt": "a3f1c9d2",
+      "password_sha256": "b9b594125eb7916e012766bc7954721d234aab3d94df7e3727ef3cdc6914ad18"
+    },
+    {
+      "username": "extension1",
+      "full_name": "Demo Extension Worker",
+      "role": "extension_worker",
+      "salt": "7be04c51",
+      "password_sha256": "88b74f419dc1bd790ad2b4e28147ce7662795782844cfbb01fd47de1ca315679"
+    }
+  ]
+}

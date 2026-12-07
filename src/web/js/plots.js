@@ -1,4 +1,4 @@
-/* CI ID: AGRI-SRC-010 | Version: 0.1 */
+/* CI ID: AGRI-SRC-010 | Version: 1.0 */
 // Plot list page and the core action "Check Plot Health".
 
 const $ = (id) => document.getElementById(id);

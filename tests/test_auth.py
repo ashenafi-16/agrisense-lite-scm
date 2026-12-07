@@ -1,4 +1,4 @@
-# CI ID: AGRI-TST-001 | Version: 0.1
+# CI ID: AGRI-TST-001 | Version: 1.0
 """Unit tests for login (src/agrisense/auth.py).
 
 Run all tests from the repository root:  python -m unittest discover -s tests -v

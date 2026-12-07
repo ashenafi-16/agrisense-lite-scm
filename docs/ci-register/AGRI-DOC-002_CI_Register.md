@@ -3,10 +3,10 @@
 | Field | Value |
 |---|---|
 | CI ID | AGRI-DOC-002 |
-| Version | 1.0 |
+| Version | 1.1 |
 | Owner | Amanuel Yosef (SCM Manager) |
 | Date | 2026-12-07 |
-| Reflects | BL1 |
+| Reflects | v1.0 |
 
 This register lists every configuration item (CI) of AgriSense Lite with its current version, owner, category and status. It is updated at each baseline, each release and each merged change request (SCMP sections 3 and 9). The version in this table must equal the version written inside the file. `tests/config_audit.py` checks this.
 
@@ -17,45 +17,46 @@ This register lists every configuration item (CI) of AgriSense Lite with its cur
 | CI ID | CI name | Category | Location | Version | Owner | Status |
 |---|---|---|---|---|---|---|
 | AGRI-DOC-001 | Software Configuration Management Plan | DOC | `docs/scmp/AGRI-DOC-001_SCMP.md` | 1.0 | Amanuel Yosef | Baselined (BL1) |
-| AGRI-DOC-002 | CI Register | DOC | `docs/ci-register/AGRI-DOC-002_CI_Register.md` | 1.0 | Amanuel Yosef | Baselined (BL1) |
+| AGRI-DOC-002 | CI Register | DOC | `docs/ci-register/AGRI-DOC-002_CI_Register.md` | 1.1 | Amanuel Yosef | Active record (updated) |
 | AGRI-DOC-003 | Change Request Form (template) | DOC | `docs/change-control/AGRI-DOC-003_CR_Form_Template.md` | 1.0 | Amanuel Yosef | Baselined (BL1) |
 | AGRI-DOC-004 | Change Log | DOC | `docs/change-control/AGRI-DOC-004_Change_Log.md` | 1.0 | Amanuel Yosef | Baselined (BL1) |
 | AGRI-DOC-005 | Baseline Record BL1 | DOC | `docs/baselines/AGRI-DOC-005_BL1_Baseline_Record.md` | 1.0 | Amanuel Yosef | Baselined (BL1) |
 | AGRI-DOC-006 | Baseline Record BL2 | DOC | `docs/baselines/AGRI-DOC-006_BL2_Baseline_Record.md` | — | Amanuel Yosef | Planned |
 | AGRI-DOC-007 | Configuration Audit Report | DOC | `docs/audit/AGRI-DOC-007_Configuration_Audit_Report.md` | — | Ashenafi Mulugeta | Planned |
 | AGRI-DOC-008 | Final Project Report | DOC | `docs/reports/AGRI-DOC-008_Final_Project_Report.md` | — | Amanuel Yosef | Planned |
-| AGRI-DOC-009 | README (project overview) | DOC | `README.md` | 1.0 | Amanuel Yosef | Baselined (BL1) |
+| AGRI-DOC-009 | README (project overview) | DOC | `README.md` | 1.1 | Amanuel Yosef | Active record (updated) |
 | AGRI-REQ-001 | Requirements Specification | REQ | `docs/requirements/AGRI-REQ-001_Requirements.md` | 1.0 | Anna Abdiyu | Baselined (BL1) |
 | AGRI-DES-001 | UI Mockups (login, plots) | DES | `docs/design/AGRI-DES-001_UI_Mockups.md` | 1.0 | Anna Abdiyu | Baselined (BL1) |
-| AGRI-SRC-001 | Web server and API | SRC | `src/server.py` | — | Ayanaw Mengesha | Planned |
-| AGRI-SRC-002 | Authentication module | SRC | `src/agrisense/auth.py` | — | Ayanaw Mengesha | Planned |
-| AGRI-SRC-003 | Plot health check (core action) | SRC | `src/agrisense/health.py` | — | Ayanaw Mengesha | Planned |
-| AGRI-SRC-004 | JSON storage module | SRC | `src/agrisense/storage.py` | — | Ayanaw Mengesha | Planned |
-| AGRI-SRC-005 | Package and product version | SRC | `src/agrisense/__init__.py` | — | Ayanaw Mengesha | Planned |
-| AGRI-SRC-006 | Login page | SRC | `src/web/index.html` | — | Amir Abdela | Planned |
-| AGRI-SRC-007 | Plot list page | SRC | `src/web/plots.html` | — | Amir Abdela | Planned |
-| AGRI-SRC-008 | Stylesheet | SRC | `src/web/css/style.css` | — | Anna Abdiyu | Planned |
-| AGRI-SRC-009 | Login script | SRC | `src/web/js/login.js` | — | Amir Abdela | Planned |
-| AGRI-SRC-010 | Plot list and health check script | SRC | `src/web/js/plots.js` | — | Amir Abdela | Planned |
-| AGRI-DAT-001 | User database (JSON) | DAT | `src/data/users.json` | — | Ayanaw Mengesha | Planned |
-| AGRI-DAT-002 | Plot database (JSON) | DAT | `src/data/plots.json` | — | Ayanaw Mengesha | Planned |
-| AGRI-TST-001 | Login unit tests | TST | `tests/test_auth.py` | — | Ashenafi Mulugeta | Planned |
-| AGRI-TST-002 | Health check unit tests | TST | `tests/test_health.py` | — | Ashenafi Mulugeta | Planned |
-| AGRI-TST-003 | API integration tests | TST | `tests/test_api.py` | — | Ashenafi Mulugeta | Planned |
+| AGRI-SRC-001 | Web server and API | SRC | `src/server.py` | 1.0 | Ayanaw Mengesha | Released (v1.0) |
+| AGRI-SRC-002 | Authentication module | SRC | `src/agrisense/auth.py` | 1.0 | Ayanaw Mengesha | Released (v1.0) |
+| AGRI-SRC-003 | Plot health check (core action) | SRC | `src/agrisense/health.py` | 1.0 | Ayanaw Mengesha | Released (v1.0) |
+| AGRI-SRC-004 | JSON storage module | SRC | `src/agrisense/storage.py` | 1.0 | Ayanaw Mengesha | Released (v1.0) |
+| AGRI-SRC-005 | Package and product version | SRC | `src/agrisense/__init__.py` | 1.0 | Ayanaw Mengesha | Released (v1.0) |
+| AGRI-SRC-006 | Login page | SRC | `src/web/index.html` | 1.0 | Amir Abdela | Released (v1.0) |
+| AGRI-SRC-007 | Plot list page | SRC | `src/web/plots.html` | 1.0 | Amir Abdela | Released (v1.0) |
+| AGRI-SRC-008 | Stylesheet | SRC | `src/web/css/style.css` | 1.0 | Anna Abdiyu | Released (v1.0) |
+| AGRI-SRC-009 | Login script | SRC | `src/web/js/login.js` | 1.0 | Amir Abdela | Released (v1.0) |
+| AGRI-SRC-010 | Plot list and health check script | SRC | `src/web/js/plots.js` | 1.0 | Amir Abdela | Released (v1.0) |
+| AGRI-DAT-001 | User database (JSON) | DAT | `src/data/users.json` | 1.0 | Ayanaw Mengesha | Released (v1.0) |
+| AGRI-DAT-002 | Plot database (JSON) | DAT | `src/data/plots.json` | 1.0 | Ayanaw Mengesha | Released (v1.0) |
+| AGRI-TST-001 | Login unit tests | TST | `tests/test_auth.py` | 1.0 | Ashenafi Mulugeta | Released (v1.0) |
+| AGRI-TST-002 | Health check unit tests | TST | `tests/test_health.py` | 1.0 | Ashenafi Mulugeta | Released (v1.0) |
+| AGRI-TST-003 | API integration tests | TST | `tests/test_api.py` | 1.0 | Ashenafi Mulugeta | Released (v1.0) |
 | AGRI-TST-004 | Configuration audit script | TST | `tests/config_audit.py` | — | Ashenafi Mulugeta | Planned |
 | AGRI-CFG-001 | Git ignore rules | CFG | `.gitignore` | 1.0 | Amanuel Yosef | Baselined (BL1) |
 | AGRI-CFG-002 | GitHub CR issue template | CFG | `.github/ISSUE_TEMPLATE/change_request.md` | 1.0 | Amanuel Yosef | Baselined (BL1) |
 | AGRI-CFG-003 | GitHub pull request template | CFG | `.github/pull_request_template.md` | 1.0 | Amanuel Yosef | Baselined (BL1) |
-| AGRI-REL-001 | Release Notes v1.0 | REL | `releases/v1.0/AGRI-REL-001_Release_Notes_v1.0.md` | — | Amanuel Yosef | Planned |
+| AGRI-REL-001 | Release Notes v1.0 | REL | `releases/v1.0/AGRI-REL-001_Release_Notes_v1.0.md` | 1.0 | Amanuel Yosef | Released (v1.0) |
 | AGRI-REL-002 | Release Notes v1.1 | REL | `releases/v1.1/AGRI-REL-002_Release_Notes_v1.1.md` | — | Amanuel Yosef | Planned |
 
-Controlled CIs: **11** (plus 21 planned).
+Controlled CIs: **27** (plus 5 planned).
 
 ## 2. Baselines and releases
 
 | Name | Type | Git tag | Contents |
 |---|---|---|---|
 | BL1 | Baseline | `BL1` | Repository setup, planning documents, CI list |
+| v1.0 | Release | `v1.0` | Initial working system (GitHub Release with release notes) |
 
 ## 3. Change requests
 
@@ -66,3 +67,4 @@ No change requests yet. See the Change Log ([AGRI-DOC-004](../change-control/AGR
 | Version | Change |
 |---|---|
 | 1.0 | Initial register; planning CIs baselined in BL1, product CIs planned |
+| 1.1 | Release v1.0: source, data and test CIs promoted to 1.0 and released |

@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 480" width="900" height="480" font-family="Segoe UI, Arial, sans-serif">
+  <rect x="0" y="0" width="900" height="480" fill="#f6f8f6"/>
+  <rect x="0.5" y="0.5" width="899" height="479" fill="none" stroke="#9aa79d"/>
+  <rect x="0" y="0" width="900" height="50" fill="#ffffff" stroke="#d7e0d9"/>
+  <text x="20" y="32" font-size="18" font-weight="700" fill="#2f6b3a">AgriSense <tspan fill="#b7791f">Lite</tspan></text>
+  <text x="880" y="31" font-size="12" fill="#5f6b62" text-anchor="end">Logged in as <tspan font-weight="700" fill="#1f2a22">extension1</tspan></text>
+  <text x="12" y="66" font-size="11" fill="#5f6b62">Screen 2 - Farm plots (plots.html)</text>
+
+  <rect x="20" y="76" width="560" height="350" rx="8" fill="#fff" stroke="#9aa79d"/>
+  <text x="36" y="102" font-size="15" font-weight="700" fill="#1f2a22">Farm plots (FR-03)</text>
+  <g font-size="11" fill="#5f6b62" font-weight="600">
+    <text x="36" y="128">ID</text><text x="86" y="128">Name</text><text x="230" y="128">Location</text>
+    <text x="340" y="128">Crop</text><text x="400" y="128">Area</text><text x="450" y="128">Last reading</text>
+  </g>
+  <line x1="36" y1="136" x2="564" y2="136" stroke="#d7e0d9"/>
+  <g font-size="11" fill="#1f2a22">
+    <text x="36" y="158">P-001</text><text x="86" y="158">Bishoftu Teff Plot</text><text x="230" y="158">Bishoftu</text><text x="340" y="158">Teff</text><text x="400" y="158">1.5</text><text x="450" y="158">2026-11-20</text>
+    <rect x="26" y="168" width="548" height="28" fill="#e8f2ea"/>
+    <text x="36" y="186">P-002</text><text x="86" y="186">Holeta Wheat Field</text><text x="230" y="186">Holeta</text><text x="340" y="186">Wheat</text><text x="400" y="186">2.0</text><text x="450" y="186">2026-11-21</text>
+    <text x="36" y="214">P-003</text><text x="86" y="214">Bako Maize Plot</text><text x="230" y="214">Bako</text><text x="340" y="214">Maize</text><text x="400" y="214">3.0</text><text x="450" y="214">2026-11-22</text>
+    <text x="36" y="242">...</text>
+  </g>
+  <g font-size="11" fill="#2f6b3a">
+    <rect x="522" y="146" width="46" height="18" rx="4" fill="#fff" stroke="#2f6b3a"/><text x="545" y="159" text-anchor="middle">Check</text>
+    <rect x="522" y="174" width="46" height="18" rx="4" fill="#fff" stroke="#2f6b3a"/><text x="545" y="187" text-anchor="middle">Check</text>
+    <rect x="522" y="202" width="46" height="18" rx="4" fill="#fff" stroke="#2f6b3a"/><text x="545" y="215" text-anchor="middle">Check</text>
+  </g>
+
+  <rect x="600" y="76" width="280" height="350" rx="8" fill="#fff" stroke="#9aa79d"/>
+  <text x="616" y="102" font-size="15" font-weight="700" fill="#1f2a22">Check Plot Health (FR-04)</text>
+  <text x="616" y="126" font-size="12" fill="#1f2a22"><tspan font-weight="700">Holeta Wheat Field</tspan> (P-002)</text>
+  <text x="616" y="150" font-size="11" font-weight="600" fill="#1f2a22">NIR reflectance (0-1)</text>
+  <rect x="616" y="156" width="248" height="24" rx="4" fill="#fff" stroke="#9aa79d"/><text x="624" y="172" font-size="11">0.41</text>
+  <text x="616" y="198" font-size="11" font-weight="600" fill="#1f2a22">Red reflectance (0-1)</text>
+  <rect x="616" y="204" width="248" height="24" rx="4" fill="#fff" stroke="#9aa79d"/><text x="624" y="220" font-size="11">0.14</text>
+  <rect x="616" y="240" width="248" height="28" rx="5" fill="#2f6b3a"/>
+  <text x="740" y="259" font-size="12" fill="#fff" text-anchor="middle" font-weight="600">Check Plot Health</text>
+  <rect x="616" y="282" width="248" height="128" rx="6" fill="#fff" stroke="#d7e0d9"/>
+  <text x="628" y="306" font-size="14" font-weight="700" fill="#1f2a22">NDVI 0.491</text>
+  <rect x="718" y="293" width="72" height="18" rx="9" fill="#b7791f"/><text x="754" y="306" font-size="11" fill="#fff" text-anchor="middle" font-weight="700">Moderate</text>
+  <text x="628" y="330" font-size="11" fill="#1f2a22">Some stress detected. Scout the field</text>
+  <text x="628" y="345" font-size="11" fill="#1f2a22">and check moisture and nutrients.</text>
+  <text x="628" y="372" font-size="11" fill="#1f2a22"><tspan font-weight="700">Suitable crops (FR-05):</tspan> Teff, Maize</text>
+
+  <text x="450" y="458" font-size="11" fill="#5f6b62" text-anchor="middle">AgriSense Lite v1.0 · AASTU SCM Project, Group 5   (FR-07)</text>
+</svg>

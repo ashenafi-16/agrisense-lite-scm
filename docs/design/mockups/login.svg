@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 420" width="640" height="420" font-family="Segoe UI, Arial, sans-serif">
+  <rect x="0" y="0" width="640" height="420" fill="#f6f8f6"/>
+  <rect x="0.5" y="0.5" width="639" height="419" fill="none" stroke="#9aa79d"/>
+  <text x="12" y="20" font-size="11" fill="#5f6b62">Screen 1 - Login (index.html)</text>
+  <rect x="190" y="60" width="260" height="290" rx="10" fill="#ffffff" stroke="#9aa79d"/>
+  <text x="212" y="98" font-size="22" font-weight="700" fill="#2f6b3a">AgriSense <tspan fill="#b7791f">Lite</tspan></text>
+  <text x="212" y="118" font-size="11" fill="#5f6b62">Satellite-based plot health for smallholder farms</text>
+  <text x="212" y="148" font-size="12" font-weight="600" fill="#1f2a22">Username</text>
+  <rect x="212" y="155" width="216" height="28" rx="5" fill="#fff" stroke="#9aa79d"/>
+  <text x="212" y="205" font-size="12" font-weight="600" fill="#1f2a22">Password</text>
+  <rect x="212" y="212" width="216" height="28" rx="5" fill="#fff" stroke="#9aa79d"/>
+  <text x="222" y="231" font-size="12" fill="#9aa79d">&#8226;&#8226;&#8226;&#8226;&#8226;&#8226;&#8226;&#8226;</text>
+  <rect x="212" y="258" width="216" height="32" rx="5" fill="#2f6b3a"/>
+  <text x="320" y="279" font-size="13" fill="#fff" text-anchor="middle" font-weight="600">Log in</text>
+  <text x="212" y="314" font-size="11" fill="#b42318">Invalid username or password (FR-02)</text>
+  <text x="320" y="395" font-size="11" fill="#5f6b62" text-anchor="middle">AgriSense Lite v1.0 · AASTU SCM Project, Group 5   (FR-07)</text>
+</svg>

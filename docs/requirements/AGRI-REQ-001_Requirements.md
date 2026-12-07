@@ -3,7 +3,7 @@
 | Field | Value |
 |---|---|
 | CI ID | AGRI-REQ-001 |
-| Version | 1.0 |
+| Version | 1.1 |
 | Owner | Anna Abdiyu (Requirements & UI Designer) |
 | Date | 2026-12-07 |
 
@@ -12,6 +12,7 @@
 | Version | Date | Change | CR |
 |---|---|---|---|
 | 1.0 | 2026-12-07 | Initial requirements approved for BL1 | – |
+| 1.1 | 2026-12-07 | FR-05: Barley added to the evaluated crops | CR-002 |
 
 ## 1. Purpose
 AgriSense Lite lets a farmer or an agricultural extension worker log in, see a list of farm plots and run a quick **plot health check** based on satellite reflectance values. It is a small prototype that gives the SCM mini project a realistic product to manage.
@@ -28,7 +29,7 @@ AgriSense Lite lets a farmer or an agricultural extension worker log in, see a l
 | FR-02 | The system shall reject an invalid username or password with an error message. | Must |
 | FR-03 | After login, the system shall show the plot list page with each plot's ID, name, location, crop, area and date of the last reading. Plot data shall only be available to logged-in users. | Must |
 | FR-04 | **Core action – Check Plot Health:** for a selected plot the system shall compute NDVI = (NIR − Red) / (NIR + Red) from the stored reading, or from new values typed by the user. It shall show the status (Healthy ≥ 0.6, Moderate ≥ 0.3, otherwise Stressed) and advice. Readings outside 0–1, non-numbers, and NIR = Red = 0 shall be rejected with a clear message. | Must |
-| FR-05 | The check shall list the crops suitable for the plot (Teff, Wheat, Maize), based on NDVI, seasonal rainfall and soil pH. | Should |
+| FR-05 | The check shall list the crops suitable for the plot (Teff, Wheat, Maize, Barley), based on NDVI, seasonal rainfall and soil pH. | Should |
 | FR-06 | Users and plots shall be stored in simple JSON files (`src/data/users.json`, `src/data/plots.json`); passwords shall be stored only as salted hashes. | Must |
 | FR-07 | Every page shall show the application version (for example "v1.0") so testers know which release they are using. | Should |
 

@@ -1,4 +1,4 @@
-# CI ID: AGRI-TST-002 | Version: 1.1
+# CI ID: AGRI-TST-002 | Version: 1.2
 """Unit tests for the core action Check Plot Health (src/agrisense/health.py)."""
 
 import os
@@ -53,6 +53,15 @@ class SuitabilityTests(unittest.TestCase):
         crops = health.suitable_crops(0.733, 850, 6.8)
         for crop in ("Teff", "Wheat", "Maize"):
             self.assertIn(crop, crops)
+
+    def test_barley_rule_exists(self):
+        """FR-05 (CR-002): Barley is one of the evaluated crops."""
+        self.assertIn("Barley", health.CROP_RULES)
+
+    def test_debre_berhan_suits_barley(self):
+        """FR-05 (CR-002): the Debre Berhan barley farm (P-004) is suitable for barley."""
+        result = health.check_plot(storage.find_plot("P-004"))
+        self.assertIn("Barley", result["suitable_crops"])
 
     def test_acidic_soil_excludes_wheat(self):
         """FR-05: soil pH below 6.0 excludes wheat."""

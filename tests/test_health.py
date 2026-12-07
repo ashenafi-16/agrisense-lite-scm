@@ -1,4 +1,4 @@
-# CI ID: AGRI-TST-002 | Version: 1.0
+# CI ID: AGRI-TST-002 | Version: 1.1
 """Unit tests for the core action Check Plot Health (src/agrisense/health.py)."""
 
 import os
@@ -22,6 +22,29 @@ class NdviTests(unittest.TestCase):
         self.assertEqual(health.health_status(0.6), "Healthy")
         self.assertEqual(health.health_status(0.45), "Moderate")
         self.assertEqual(health.health_status(0.1), "Stressed")
+
+
+class ReadingValidationTests(unittest.TestCase):
+    """CR-001: invalid readings must be rejected with a clear message."""
+
+    def test_out_of_range_reading_rejected(self):
+        """FR-04: reflectance outside 0-1 is rejected."""
+        with self.assertRaises(ValueError):
+            health.ndvi(5, 0.1)
+        with self.assertRaises(ValueError):
+            health.ndvi(0.4, -0.2)
+
+    def test_zero_reading_rejected(self):
+        """FR-04: NIR = Red = 0 (sensor dropout) is rejected instead of crashing."""
+        with self.assertRaisesRegex(ValueError, "both 0"):
+            health.ndvi(0, 0)
+
+    def test_non_number_rejected(self):
+        """FR-04: text or true/false values are rejected."""
+        with self.assertRaises(ValueError):
+            health.ndvi("0.5", 0.1)
+        with self.assertRaises(ValueError):
+            health.ndvi(True, 0.1)
 
 
 class SuitabilityTests(unittest.TestCase):

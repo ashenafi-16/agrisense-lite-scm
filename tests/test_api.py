@@ -1,4 +1,4 @@
-# CI ID: AGRI-TST-003 | Version: 1.0
+# CI ID: AGRI-TST-003 | Version: 1.1
 """Integration tests for the web API (src/server.py, handle_api)."""
 
 import os
@@ -43,6 +43,20 @@ class ApiTests(unittest.TestCase):
         self.assertEqual(status, 200)
         self.assertEqual(payload["status"], "Healthy")
         self.assertIn("Maize", payload["suitable_crops"])
+
+    def test_invalid_reading_returns_400(self):
+        """FR-04 (CR-001): an invalid reading gives 400 with an explanation, not 500."""
+        token = self.login()
+        status, payload = call("POST", "/api/plots/P-001/check", {"nir": 5, "red": 0.1}, token=token)
+        self.assertEqual(status, 400)
+        self.assertIn("between 0 and 1", payload["error"])
+
+    def test_missing_sensor_data_returns_400(self):
+        """FR-04 (CR-001): plot P-005 has no sensor data and must not crash the server."""
+        token = self.login()
+        status, payload = call("POST", "/api/plots/P-005/check", token=token)
+        self.assertEqual(status, 400)
+        self.assertIn("missing sensor data", payload["error"])
 
     def test_unknown_plot(self):
         """FR-04: checking a plot that does not exist returns 404."""

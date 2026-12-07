@@ -1,0 +1,22 @@
+# CI ID: AGRI-CFG-001 | Version: 1.0
+# Files that are NOT configuration items (see SCMP section 3.1)
+
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+
+# Editors and operating systems
+.vscode/
+.idea/
+*.swp
+.DS_Store
+Thumbs.db
+
+# Generated release archives (attached to GitHub Releases instead)
+dist/
+*.zip
+
+# Local secrets (never commit)
+.env

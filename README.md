@@ -1,6 +1,6 @@
 # AgriSense Lite – SCM Mini Project (Group 5)
 
-<sub>CI ID: AGRI-DOC-009 | Version: 1.1 | Owner: Amanuel Yosef (SCM Manager)</sub>
+<sub>CI ID: AGRI-DOC-009 | Version: 1.2 | Owner: Amanuel Yosef (SCM Manager)</sub>
 
 **AgriSense Lite** is a small plot health checker for smallholder farms. A user logs in, sees a list of farm plots and runs
 **Check Plot Health**, which calculates NDVI from satellite reflectance (NIR and Red) and suggests suitable crops.
@@ -28,11 +28,26 @@ Run the tests:
 python -m unittest discover -s tests -v
 ```
 
-## Releases
+Run the configuration audit (PCA and FCA checks):
 
-| Release | Tag | Notes |
-|---|---|---|
-| v1.0 | `v1.0` | [Release notes](releases/v1.0/AGRI-REL-001_Release_Notes_v1.0.md) – initial working system |
+```bash
+python tests/config_audit.py
+```
+
+## SCM evidence on GitHub
+
+| What the brief requires | Where to find it |
+|---|---|
+| Folder structure `/docs /src /tests /releases` | Repository root |
+| At least 5 commits | *Commits* tab (the history of `main`) |
+| `main` + 2 feature branches | *Branches*: `feature/login-page`, `feature/plot-health-check` (plus `cr/…` and `release/…` branches) |
+| Merged pull requests | *Pull requests → Closed*: 2 features, 3 CRs, 2 releases |
+| 3 change requests | *Issues* (CR-001, CR-002, CR-003), [Change Log](docs/change-control/AGRI-DOC-004_Change_Log.md) |
+| Baselines BL1, BL2 | *Tags* `BL1`, `BL2`, plus the baseline records |
+| Releases v1.0, v1.1 | *Releases* page, with notes in [`releases/`](releases/) |
+| Configuration audit | [Audit report](docs/audit/AGRI-DOC-007_Configuration_Audit_Report.md) |
+
+**Current version: v1.1** (baseline BL2).
 
 ## Repository structure
 
@@ -59,6 +74,10 @@ releases/   release notes for each release
 | [Change Log (and CR records)](docs/change-control/AGRI-DOC-004_Change_Log.md) | AGRI-DOC-004 |
 | [Baseline Record BL1](docs/baselines/AGRI-DOC-005_BL1_Baseline_Record.md) | AGRI-DOC-005 |
 | [Release Notes v1.0](releases/v1.0/AGRI-REL-001_Release_Notes_v1.0.md) | AGRI-REL-001 |
+| [Release Notes v1.1](releases/v1.1/AGRI-REL-002_Release_Notes_v1.1.md) | AGRI-REL-002 |
+| [Configuration Audit Report (PCA + FCA)](docs/audit/AGRI-DOC-007_Configuration_Audit_Report.md) | AGRI-DOC-007 |
+| [Baseline Record BL2](docs/baselines/AGRI-DOC-006_BL2_Baseline_Record.md) | AGRI-DOC-006 |
+| [Final Project Report](docs/reports/AGRI-DOC-008_Final_Project_Report.md) | AGRI-DOC-008 |
 
 ## Team (Group 5)
 

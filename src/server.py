@@ -1,4 +1,4 @@
-# CI ID: AGRI-SRC-001 | Version: 1.0
+# CI ID: AGRI-SRC-001 | Version: 1.1
 """AgriSense Lite web server (Python standard library only, no installs needed).
 
 Run from the repository root:
@@ -55,6 +55,8 @@ def handle_api(method, path, headers, body):
             return 404, {"error": "Plot not found"}
         try:
             return 200, health.check_plot(plot, body.get("nir"), body.get("red"))
+        except ValueError as exc:  # CR-001: invalid reading -> clear message
+            return 400, {"error": str(exc)}
         except Exception:  # noqa: BLE001 - report any failure to the client
             return 500, {"error": "Health check failed"}
 

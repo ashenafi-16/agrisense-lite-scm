@@ -1,4 +1,4 @@
-# CI ID: AGRI-SRC-003 | Version: 1.0
+# CI ID: AGRI-SRC-003 | Version: 1.1
 """Core action: Check Plot Health.
 
 NDVI (Normalised Difference Vegetation Index) is calculated from the
@@ -24,8 +24,24 @@ ADVICE = {
 }
 
 
+def validate_reading(nir, red):
+    """Reject readings that cannot give a valid NDVI (CR-001).
+
+    Reflectance is a fraction between 0 and 1. If NIR and Red are both 0
+    the sensor recorded nothing and NDVI cannot be calculated.
+    """
+    for name, value in (("NIR", nir), ("Red", red)):
+        if isinstance(value, bool) or not isinstance(value, (int, float)):
+            raise ValueError(f"{name} reflectance must be a number")
+        if not 0 <= value <= 1:
+            raise ValueError(f"{name} reflectance must be between 0 and 1 (got {value})")
+    if nir + red == 0:
+        raise ValueError("Invalid reading: NIR and Red are both 0 (missing sensor data)")
+
+
 def ndvi(nir, red):
-    """Return NDVI rounded to 3 decimals."""
+    """Return NDVI rounded to 3 decimals. Raises ValueError for invalid readings."""
+    validate_reading(nir, red)
     return round((nir - red) / (nir + red), 3)
 
 

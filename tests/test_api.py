@@ -1,4 +1,4 @@
-# CI ID: AGRI-TST-003 | Version: 1.1
+# CI ID: AGRI-TST-003 | Version: 1.2
 """Integration tests for the web API (src/server.py, handle_api)."""
 
 import os
@@ -35,6 +35,21 @@ class ApiTests(unittest.TestCase):
         self.assertEqual(status, 200)
         self.assertEqual(len(payload["plots"]), 5)
         self.assertEqual(payload["plots"][0]["id"], "P-001")
+
+    def test_plots_require_login(self):
+        """FR-03 (CR-003): plot data is refused without a valid session token."""
+        status, _ = call("GET", "/api/plots")
+        self.assertEqual(status, 401)
+        status, _ = call("POST", "/api/plots/P-001/check", token="not-a-real-token")
+        self.assertEqual(status, 401)
+
+    def test_logout_endpoint(self):
+        """FR-08 (CR-003): after /api/logout the old token is rejected."""
+        token = self.login()
+        status, _ = call("POST", "/api/logout", token=token)
+        self.assertEqual(status, 200)
+        status, _ = call("GET", "/api/plots", token=token)
+        self.assertEqual(status, 401)
 
     def test_check_plot_endpoint(self):
         """FR-04, FR-05: Check Plot Health returns NDVI, status and suitable crops."""

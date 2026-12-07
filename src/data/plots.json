@@ -1,7 +1,7 @@
 {
   "_meta": {
     "ci_id": "AGRI-DAT-002",
-    "version": "0.1",
+    "version": "1.0",
     "description": "Sample farm plots with their latest satellite reflectance reading (illustrative data)."
   },
   "plots": [

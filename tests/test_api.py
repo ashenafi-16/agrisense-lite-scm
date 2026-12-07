@@ -1,4 +1,4 @@
-# CI ID: AGRI-TST-003 | Version: 0.1
+# CI ID: AGRI-TST-003 | Version: 1.0
 """Integration tests for the web API (src/server.py, handle_api)."""
 
 import os

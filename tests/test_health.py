@@ -1,4 +1,4 @@
-# CI ID: AGRI-TST-002 | Version: 0.1
+# CI ID: AGRI-TST-002 | Version: 1.0
 """Unit tests for the core action Check Plot Health (src/agrisense/health.py)."""
 
 import os

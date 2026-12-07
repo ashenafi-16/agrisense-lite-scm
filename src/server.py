@@ -1,4 +1,4 @@
-# CI ID: AGRI-SRC-001 | Version: 0.2
+# CI ID: AGRI-SRC-001 | Version: 1.0
 """AgriSense Lite web server (Python standard library only, no installs needed).
 
 Run from the repository root:

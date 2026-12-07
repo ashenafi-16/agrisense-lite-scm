@@ -1,16 +1,38 @@
 # AgriSense Lite – SCM Mini Project (Group 5)
 
-<sub>CI ID: AGRI-DOC-009 | Version: 1.0 | Owner: Amanuel Yosef (SCM Manager)</sub>
+<sub>CI ID: AGRI-DOC-009 | Version: 1.1 | Owner: Amanuel Yosef (SCM Manager)</sub>
 
 **AgriSense Lite** is a small plot health checker for smallholder farms. A user logs in, sees a list of farm plots and runs
 **Check Plot Health**, which calculates NDVI from satellite reflectance (NIR and Red) and suggests suitable crops.
 The project was built for the AASTU *Software Configuration Management* course. Its main purpose is to show SCM practice:
 configuration identification, version control with Git and GitHub, change control, baselines, releases and audits.
 
-## Project status
+## How to run
 
-**Baseline 1 (BL1):** the repository structure and planning documents are approved. Development of the prototype
-(`feature/` branches) starts after BL1. From now on, every change reaches `main` through a pull request.
+Requirements: Python 3.8 or newer. No packages need to be installed.
+
+```bash
+python src/server.py
+```
+
+Then open <http://localhost:8000> and log in with a demo account:
+
+| Username | Password | Role |
+|---|---|---|
+| `farmer1` | `agri2026` | Farmer |
+| `extension1` | `field2026` | Extension worker |
+
+Run the tests:
+
+```bash
+python -m unittest discover -s tests -v
+```
+
+## Releases
+
+| Release | Tag | Notes |
+|---|---|---|
+| v1.0 | `v1.0` | [Release notes](releases/v1.0/AGRI-REL-001_Release_Notes_v1.0.md) – initial working system |
 
 ## Repository structure
 
@@ -36,6 +58,7 @@ releases/   release notes for each release
 | [Change Request Form (template)](docs/change-control/AGRI-DOC-003_CR_Form_Template.md) | AGRI-DOC-003 |
 | [Change Log (and CR records)](docs/change-control/AGRI-DOC-004_Change_Log.md) | AGRI-DOC-004 |
 | [Baseline Record BL1](docs/baselines/AGRI-DOC-005_BL1_Baseline_Record.md) | AGRI-DOC-005 |
+| [Release Notes v1.0](releases/v1.0/AGRI-REL-001_Release_Notes_v1.0.md) | AGRI-REL-001 |
 
 ## Team (Group 5)
 

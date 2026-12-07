@@ -1,4 +1,4 @@
-/* CI ID: AGRI-SRC-009 | Version: 0.1 */
+/* CI ID: AGRI-SRC-009 | Version: 1.0 */
 // Login page: sends the credentials to /api/login and opens the plot list on success.
 
 async function showVersion() {

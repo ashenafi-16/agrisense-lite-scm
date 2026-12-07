@@ -52,7 +52,7 @@ Requested change: the server must refuse plot requests without a valid session t
 | Field | Entry |
 |---|---|
 | Branch | `cr/CR-003-logout-session-guard` (created from `main`) |
-| Pull request | The pull request from this branch (number recorded in the Change Log at closure) |
+| Pull request | #9 |
 | Commits | `fix(AGRI-SRC-001): require login for plot API and add logout endpoint (CR-003)`; `feat(AGRI-SRC-007): add Log out button and session guard to plots page (CR-003)`; `docs(AGRI-DOC-004): record CR-003 in change log and CI register` |
 | CIs changed (old → new version) | AGRI-SRC-001 server.py 1.1 → 1.2; AGRI-SRC-002 auth.py 1.0 → 1.1; AGRI-SRC-007 plots.html 1.0 → 1.1; AGRI-SRC-010 plots.js 1.1 → 1.2; AGRI-REQ-001 1.1 → 1.2; AGRI-DES-001 1.0 → 1.1; AGRI-TST-001 test_auth.py 1.0 → 1.1; AGRI-TST-003 test_api.py 1.1 → 1.2 |
 
@@ -64,4 +64,4 @@ Requested change: the server must refuse plot requests without a valid session t
 | Verified by | Ashenafi Mulugeta (QA Lead) |
 | Included in release | v1.1 |
 | Change Log updated | Yes |
-| Status | **Verified (awaiting merge)** |
+| Status | **Closed** |

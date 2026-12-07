@@ -1,4 +1,4 @@
-# CI ID: AGRI-TST-001 | Version: 1.0
+# CI ID: AGRI-TST-001 | Version: 1.1
 """Unit tests for login (src/agrisense/auth.py).
 
 Run all tests from the repository root:  python -m unittest discover -s tests -v
@@ -27,6 +27,14 @@ class LoginTests(unittest.TestCase):
     def test_unknown_user_rejected(self):
         """FR-02: an unknown username is rejected."""
         self.assertIsNone(auth.login("nobody", "agri2026"))
+
+    def test_logout_ends_session(self):
+        """FR-08 (CR-003): after logout the token is no longer valid."""
+        token = auth.login("farmer1", "agri2026")
+        self.assertEqual(auth.user_for(token), "farmer1")
+        self.assertTrue(auth.logout(token))
+        self.assertIsNone(auth.user_for(token))
+        self.assertFalse(auth.logout(token))
 
     def test_passwords_are_not_stored_in_plain_text(self):
         """FR-06: users.json stores salted hashes, not passwords."""

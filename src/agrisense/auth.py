@@ -1,4 +1,4 @@
-# CI ID: AGRI-SRC-002 | Version: 0.1
+# CI ID: AGRI-SRC-002 | Version: 1.0
 """Login check against users.json.
 
 Passwords are stored as salted SHA-256 hashes. This is enough for a

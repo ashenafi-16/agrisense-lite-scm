@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<!-- CI ID: AGRI-SRC-007 | Version: 0.1 -->
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>AgriSense Lite - My Plots</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <header class="topbar">
+    <h1 class="brand">AgriSense <span>Lite</span></h1>
+    <div class="user-box">Logged in as <strong id="current-user"></strong></div>
+  </header>
+
+  <div class="layout">
+    <section class="card">
+      <h2>Farm plots</h2>
+      <table>
+        <thead>
+          <tr><th>ID</th><th>Name</th><th>Location</th><th>Crop</th><th>Area (ha)</th><th>Last reading</th><th></th></tr>
+        </thead>
+        <tbody id="plot-rows"></tbody>
+      </table>
+      <p id="list-message" class="error" role="alert"></p>
+    </section>
+
+    <section class="card">
+      <h2>Check Plot Health</h2>
+      <p id="check-hint" class="hint">Choose a plot from the list to check its health.</p>
+      <form id="check-form" hidden>
+        <p><strong id="selected-name"></strong> (<span id="selected-id"></span>)</p>
+        <label for="nir">NIR reflectance (0&ndash;1)</label>
+        <input id="nir" type="number" step="0.01">
+        <label for="red">Red reflectance (0&ndash;1)</label>
+        <input id="red" type="number" step="0.01">
+        <button type="submit" class="btn-primary">Check Plot Health</button>
+        <p id="check-message" class="error" role="alert"></p>
+      </form>
+      <div id="result" class="result" hidden>
+        <h3>NDVI <span id="res-ndvi"></span> <span id="res-status" class="badge"></span></h3>
+        <p id="res-advice"></p>
+        <p><strong>Suitable crops:</strong> <span id="res-crops"></span></p>
+      </div>
+    </section>
+  </div>
+
+  <footer class="footer">AgriSense Lite <span id="app-version"></span> &middot; AASTU SCM Project, Group 5</footer>
+  <script src="js/plots.js"></script>
+</body>
+</html>

@@ -1,6 +1,6 @@
 # AgriSense Lite – SCM Mini Project (Group 5)
 
-<sub>CI ID: AGRI-DOC-009 | Version: 1.2 | Owner: Amanuel Yosef (SCM Manager)</sub>
+<!-- CI ID: AGRI-DOC-009 | Version: 1.2 | Owner: Amanuel Yosef (SCM Manager) -->
 
 **AgriSense Lite** is a small plot health checker for smallholder farms. A user logs in, sees a list of farm plots and runs
 **Check Plot Health**, which calculates NDVI from satellite reflectance (NIR and Red) and suggests suitable crops.

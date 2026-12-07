@@ -1,4 +1,4 @@
-# CI ID: AGRI-SRC-003 | Version: 1.1
+# CI ID: AGRI-SRC-003 | Version: 1.2
 """Core action: Check Plot Health.
 
 NDVI (Normalised Difference Vegetation Index) is calculated from the
@@ -15,6 +15,8 @@ CROP_RULES = {
     "Teff": {"ndvi_min": 0.25, "rain_min": 400, "rain_max": 1200, "ph_min": 5.0, "ph_max": 7.5},
     "Wheat": {"ndvi_min": 0.30, "rain_min": 500, "rain_max": 1100, "ph_min": 6.0, "ph_max": 7.5},
     "Maize": {"ndvi_min": 0.35, "rain_min": 600, "rain_max": 1200, "ph_min": 5.5, "ph_max": 7.5},
+    # CR-002: Barley added for highland farms (e.g. Debre Berhan)
+    "Barley": {"ndvi_min": 0.25, "rain_min": 400, "rain_max": 1000, "ph_min": 6.0, "ph_max": 8.0},
 }
 
 ADVICE = {

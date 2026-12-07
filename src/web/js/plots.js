@@ -1,4 +1,4 @@
-/* CI ID: AGRI-SRC-010 | Version: 1.0 */
+/* CI ID: AGRI-SRC-010 | Version: 1.1 */
 // Plot list page and the core action "Check Plot Health".
 
 const $ = (id) => document.getElementById(id);
@@ -79,7 +79,8 @@ async function runCheck(event) {
 
   const { ok, data } = await api("POST", `/api/plots/${selectedPlot.id}/check`, body);
   if (!ok) {
-    $("check-message").textContent = "Health check failed. Please try again.";
+    // CR-001: show the server's explanation (e.g. "NIR reflectance must be between 0 and 1")
+    $("check-message").textContent = data.error || "Health check failed. Please try again.";
     return;
   }
   $("res-ndvi").textContent = data.ndvi.toFixed(3);

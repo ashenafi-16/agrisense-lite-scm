@@ -49,7 +49,7 @@ The plot list includes **P-004 Debre Berhan Barley Farm**, a highland barley far
 | Field | Entry |
 |---|---|
 | Branch | `cr/CR-002-barley-suitability` (created from `main`) |
-| Pull request | The pull request from this branch (number recorded in the Change Log at closure) |
+| Pull request | #7 |
 | Commits | `feat(AGRI-SRC-003): add Barley suitability rule (CR-002)`; `docs(AGRI-DOC-004): record CR-002 in change log and CI register` |
 | CIs changed (old → new version) | AGRI-SRC-003 health.py 1.1 → 1.2; AGRI-REQ-001 Requirements 1.0 → 1.1; AGRI-TST-002 test_health.py 1.1 → 1.2 |
 
@@ -61,4 +61,4 @@ The plot list includes **P-004 Debre Berhan Barley Farm**, a highland barley far
 | Verified by | Ashenafi Mulugeta (QA Lead) |
 | Included in release | v1.1 |
 | Change Log updated | Yes |
-| Status | **Verified (awaiting merge)** |
+| Status | **Closed** |

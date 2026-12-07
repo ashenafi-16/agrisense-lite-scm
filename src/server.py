@@ -1,4 +1,4 @@
-# CI ID: AGRI-SRC-001 | Version: 0.1
+# CI ID: AGRI-SRC-001 | Version: 0.2
 """AgriSense Lite web server (Python standard library only, no installs needed).
 
 Run from the repository root:
@@ -10,15 +10,17 @@ then open http://localhost:8000 in a browser.
 
 import json
 import os
+import re
 import sys
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 
 SRC_DIR = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, SRC_DIR)
 
-from agrisense import __version__, auth  # noqa: E402
+from agrisense import __version__, auth, health, storage  # noqa: E402
 
 WEB_DIR = os.path.join(SRC_DIR, "web")
+CHECK_ROUTE = re.compile(r"^/api/plots/(P-\d{3})/check$")
 CONTENT_TYPES = {
     ".html": "text/html; charset=utf-8",
     ".css": "text/css; charset=utf-8",
@@ -42,6 +44,19 @@ def handle_api(method, path, headers, body):
         if token is None:
             return 401, {"error": "Invalid username or password"}
         return 200, {"token": token, "username": username}
+
+    if method == "GET" and path == "/api/plots":
+        return 200, {"plots": [storage.plot_summary(p) for p in storage.load_plots()]}
+
+    match = CHECK_ROUTE.match(path)
+    if method == "POST" and match:
+        plot = storage.find_plot(match.group(1))
+        if plot is None:
+            return 404, {"error": "Plot not found"}
+        try:
+            return 200, health.check_plot(plot, body.get("nir"), body.get("red"))
+        except Exception:  # noqa: BLE001 - report any failure to the client
+            return 500, {"error": "Health check failed"}
 
     return 404, {"error": "Unknown endpoint"}
 

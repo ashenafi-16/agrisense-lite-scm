@@ -1,0 +1,59 @@
+{
+  "_meta": {
+    "ci_id": "AGRI-DAT-002",
+    "version": "0.1",
+    "description": "Sample farm plots with their latest satellite reflectance reading (illustrative data)."
+  },
+  "plots": [
+    {
+      "id": "P-001",
+      "name": "Bishoftu Teff Plot",
+      "location": "Bishoftu, Oromia",
+      "crop": "Teff",
+      "area_ha": 1.5,
+      "rainfall_mm": 850,
+      "soil_ph": 6.8,
+      "latest_reading": {"date": "2026-11-20", "nir": 0.52, "red": 0.08}
+    },
+    {
+      "id": "P-002",
+      "name": "Holeta Wheat Field",
+      "location": "Holeta, Oromia",
+      "crop": "Wheat",
+      "area_ha": 2.0,
+      "rainfall_mm": 1050,
+      "soil_ph": 5.6,
+      "latest_reading": {"date": "2026-11-21", "nir": 0.41, "red": 0.14}
+    },
+    {
+      "id": "P-003",
+      "name": "Bako Maize Plot",
+      "location": "Bako, Oromia",
+      "crop": "Maize",
+      "area_ha": 3.0,
+      "rainfall_mm": 1150,
+      "soil_ph": 5.8,
+      "latest_reading": {"date": "2026-11-22", "nir": 0.58, "red": 0.06}
+    },
+    {
+      "id": "P-004",
+      "name": "Debre Berhan Barley Farm",
+      "location": "Debre Berhan, Amhara",
+      "crop": "Barley",
+      "area_ha": 1.2,
+      "rainfall_mm": 900,
+      "soil_ph": 6.5,
+      "latest_reading": {"date": "2026-11-22", "nir": 0.35, "red": 0.20}
+    },
+    {
+      "id": "P-005",
+      "name": "Adama Demo Plot",
+      "location": "Adama, Oromia",
+      "crop": "Teff",
+      "area_ha": 0.8,
+      "rainfall_mm": 750,
+      "soil_ph": 7.2,
+      "latest_reading": {"date": "2026-11-23", "nir": 0.0, "red": 0.0, "note": "sensor dropout - no data"}
+    }
+  ]
+}

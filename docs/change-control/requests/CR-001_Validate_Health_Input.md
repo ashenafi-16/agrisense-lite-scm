@@ -54,7 +54,7 @@ Requested change: validate the readings before calculating NDVI (numbers only, b
 | Field | Entry |
 |---|---|
 | Branch | `cr/CR-001-validate-health-input` (created from `main`) |
-| Pull request | The pull request from this branch (number recorded in the Change Log at closure) |
+| Pull request | #5 |
 | Commits | `fix(AGRI-SRC-003): validate NIR/Red readings before NDVI (CR-001)`; `docs(AGRI-DOC-004): record CR-001 in change log and CI register` |
 | CIs changed (old → new version) | AGRI-SRC-003 health.py 1.0 → 1.1; AGRI-SRC-001 server.py 1.0 → 1.1; AGRI-SRC-010 plots.js 1.0 → 1.1; AGRI-TST-002 test_health.py 1.0 → 1.1; AGRI-TST-003 test_api.py 1.0 → 1.1 |
 
@@ -66,4 +66,4 @@ Requested change: validate the readings before calculating NDVI (numbers only, b
 | Verified by | Ashenafi Mulugeta (QA Lead) |
 | Included in release | v1.1 |
 | Change Log updated | Yes |
-| Status | **Verified (awaiting merge)** |
+| Status | **Closed** |

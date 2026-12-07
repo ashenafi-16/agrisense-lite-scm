@@ -1,4 +1,4 @@
-# CI ID: AGRI-SRC-001 | Version: 1.1
+# CI ID: AGRI-SRC-001 | Version: 1.2
 """AgriSense Lite web server (Python standard library only, no installs needed).
 
 Run from the repository root:
@@ -30,11 +30,19 @@ CONTENT_TYPES = {
 }
 
 
+def bearer_token(headers):
+    """Read the session token from an 'Authorization: Bearer <token>' header."""
+    value = headers.get("Authorization") or ""
+    return value[7:].strip() if value.startswith("Bearer ") else None
+
+
 def handle_api(method, path, headers, body):
     """Route one API call and return (status_code, payload).
 
     Kept free of networking code so the tests can call it directly.
     """
+    token = bearer_token(headers)
+
     if method == "GET" and path == "/api/version":
         return 200, {"version": __version__}
 
@@ -44,6 +52,15 @@ def handle_api(method, path, headers, body):
         if token is None:
             return 401, {"error": "Invalid username or password"}
         return 200, {"token": token, "username": username}
+
+    # CR-003: logout ends the session
+    if method == "POST" and path == "/api/logout":
+        auth.logout(token)
+        return 200, {"ok": True}
+
+    # CR-003: plot data is only available to logged-in users
+    if path.startswith("/api/plots") and auth.user_for(token) is None:
+        return 401, {"error": "Please log in first"}
 
     if method == "GET" and path == "/api/plots":
         return 200, {"plots": [storage.plot_summary(p) for p in storage.load_plots()]}

@@ -1,4 +1,4 @@
-# CI ID: AGRI-SRC-002 | Version: 1.0
+# CI ID: AGRI-SRC-002 | Version: 1.1
 """Login check against users.json.
 
 Passwords are stored as salted SHA-256 hashes. This is enough for a
@@ -29,3 +29,13 @@ def login(username, password):
             SESSIONS[token] = username
             return token
     return None
+
+
+def user_for(token):
+    """Return the username for a valid session token, otherwise None (CR-003)."""
+    return SESSIONS.get(token) if token else None
+
+
+def logout(token):
+    """End a session. Returns True if the token was active (CR-003)."""
+    return SESSIONS.pop(token, None) is not None

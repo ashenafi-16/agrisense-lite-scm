@@ -1,4 +1,4 @@
-# CI ID: AGRI-SRC-004 | Version: 0.1
+# CI ID: AGRI-SRC-004 | Version: 1.0
 """Read-only access to the JSON data files in src/data/ (the project database)."""
 
 import json

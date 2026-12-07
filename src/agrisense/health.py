@@ -1,4 +1,4 @@
-# CI ID: AGRI-SRC-003 | Version: 0.1
+# CI ID: AGRI-SRC-003 | Version: 1.0
 """Core action: Check Plot Health.
 
 NDVI (Normalised Difference Vegetation Index) is calculated from the

@@ -1,17 +1,34 @@
-/* CI ID: AGRI-SRC-010 | Version: 1.1 */
+/* CI ID: AGRI-SRC-010 | Version: 1.2 */
 // Plot list page and the core action "Check Plot Health".
 
 const $ = (id) => document.getElementById(id);
 let selectedPlot = null;
 
+// CR-003: the session token from the login page is sent with every request
+const token = sessionStorage.getItem("agrisense.token");
+
+function goToLogin() {
+  sessionStorage.removeItem("agrisense.token");
+  sessionStorage.removeItem("agrisense.user");
+  window.location.href = "index.html";
+}
+
 async function api(method, path, body) {
+  const headers = { "Content-Type": "application/json" };
+  if (token) headers.Authorization = "Bearer " + token;
   const res = await fetch(path, {
     method,
-    headers: { "Content-Type": "application/json" },
+    headers,
     body: body ? JSON.stringify(body) : undefined,
   });
   const data = await res.json().catch(() => ({}));
+  if (res.status === 401 && path !== "/api/logout") goToLogin(); // CR-003: session expired or missing
   return { ok: res.ok, status: res.status, data };
+}
+
+async function logout() {
+  await api("POST", "/api/logout");
+  goToLogin();
 }
 
 async function showVersion() {
@@ -92,8 +109,13 @@ async function runCheck(event) {
 }
 
 document.addEventListener("DOMContentLoaded", () => {
-  $("current-user").textContent = sessionStorage.getItem("agrisense.user") || "guest";
+  if (!token) {
+    goToLogin(); // CR-003: not logged in
+    return;
+  }
+  $("current-user").textContent = sessionStorage.getItem("agrisense.user") || "";
   $("check-form").addEventListener("submit", runCheck);
+  $("logout-button").addEventListener("click", logout);
   showVersion();
   loadPlots();
 });
